@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Node-RED Nodes for Allen-Bradley PLCs &amp; ODBC — Abel Briones Ramírez</title>
+<meta name="description" content="Open-source Node-RED nodes to read Allen-Bradley PLCs and query plant databases through ODBC. First published in 2016, modernized in 2026.">
+<link rel="canonical" href="https://hebelmx.github.io/abel-briones/projects/node-red-industrial-nodes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abel Briones Ramírez">
+<meta property="og:title" content="Node-RED Nodes for Allen-Bradley PLCs &amp; ODBC — Abel Briones Ramírez">
+<meta property="og:description" content="Open-source Node-RED nodes to read Allen-Bradley PLCs and query plant databases through ODBC. First published in 2016, modernized in 2026.">
+<meta property="og:url" content="https://hebelmx.github.io/abel-briones/projects/node-red-industrial-nodes.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="../index.html#top" class="brand">Abel Briones <span class="dot">●</span> Ramírez</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#competencies">Expertise</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#testimonials">Testimonials</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <button class="menu-btn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="detail-hero">
+  <div class="wrap">
+    <a href="../index.html#projects" class="breadcrumb">← Back to projects</a>
+    <h1 class="detail-title">Node-RED Nodes for Allen-Bradley PLCs &amp; ODBC Databases</h1>
+    <div class="detail-tags">
+      <span class="chip">Open Source</span>
+      <span class="chip">Node-RED</span>
+      <span class="chip">Allen-Bradley</span>
+      <span class="chip">ODBC</span>
+      <span class="chip">npm</span>
+      <span class="chip">2016 · 2026</span>
+    </div>
+    <p class="detail-summary">Two open-source nodes that connect the plant floor to its data: <strong>node-red-contrib-ab</strong> reads Allen-Bradley PLCs over EtherNet/IP, and <strong>node-red-contrib-epsql</strong> queries databases through their ODBC drivers. First published on npm in 2016 and modernized in 2026, now available as public betas.</p>
+  </div>
+</header>
+
+<section style="padding-top:56px;">
+  <div class="wrap detail-grid">
+    <div>
+      <div class="detail-block">
+        <h3>The Problem</h3>
+        <p style="color:var(--text-dim); font-size:0.94rem;">Many plants still depend on SLC 500, MicroLogix and ControlLogix controllers, and on databases that predate modern APIs. These nodes bring that data into Node-RED flows without replacing working equipment. After a decade without updates, both needed work: the PLC node could miss a controller that was off at start-up, and the database node no longer ran with current libraries.</p>
+      </div>
+
+      <div class="detail-block">
+        <h3>Scope of Work</h3>
+        <ul>
+          <li>Recovered the PLC node's lost source code from its published npm package and gave it a public repository, with every known problem documented as an issue.</li>
+          <li>Made PLC communication recover by itself: it connects when the controller comes up later, and reports one error per outage so flows can raise an alarm.</li>
+          <li>Added routing through the ControlLogix backplane without changing how existing flows behave.</li>
+          <li>Rewrote the database node around query parameters, which prevent SQL injection, and a connection pool that recovers after a database restart.</li>
+          <li>Found and fixed a security flaw that wrote database passwords to the log, and documented what users of older versions should do.</li>
+        </ul>
+      </div>
+
+      <div class="detail-block">
+        <h3>Engineering Approach</h3>
+        <p style="color:var(--text-dim); font-size:0.94rem;">Failures were reproduced before they were fixed. The PLC node is tested against a simulated controller that can stop answering or lose power, and the database node against real SQLite and PostgreSQL drivers. Every change runs on three major versions of Node-RED, and releases go from GitHub to npm with signed provenance and no stored credentials.</p>
+      </div>
+
+      <div class="detail-block">
+        <h3>Technology</h3>
+        <ul>
+          <li>Node.js, Node-RED 3 to 5</li>
+          <li>EtherNet/IP, PCCC (SLC 500, MicroLogix, ControlLogix, CompactLogix)</li>
+          <li>ODBC, SQL</li>
+          <li>GitHub Actions, npm OIDC Trusted Publishing</li>
+        </ul>
+      </div>
+
+      <div class="detail-block">
+        <h3>Status &amp; Credits</h3>
+        <p style="color:var(--text-dim); font-size:0.94rem;">Both nodes are in beta while they are validated on physical controllers and SQL Server. Reading Logix tags by name over CIP is planned next. The nodes build on open-source work by Smart-Tech (<a href="https://github.com/st-one-io/node-red-contrib-s7" target="_blank" rel="noopener">node-red-contrib-s7</a>), Redconnect (<a href="https://www.npmjs.com/package/node-red-contrib-mssql" target="_blank" rel="noopener">node-red-contrib-mssql</a>), plcpeople (<a href="https://github.com/plcpeople/nodepccc" target="_blank" rel="noopener">nodepccc</a>) and IBM (<a href="https://github.com/IBM/node-odbc" target="_blank" rel="noopener">node-odbc</a>).</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="side-box">
+        <h4>Client</h4>
+        <div class="val">Open source (self-directed)</div>
+        <h4 style="margin-top:16px;">Role</h4>
+        <div class="val">Author and maintainer</div>
+        <h4 style="margin-top:16px;">Allen-Bradley node</h4>
+        <div class="val"><a href="https://www.npmjs.com/package/node-red-contrib-ab" target="_blank" rel="noopener">npm package</a></div>
+        <div class="val"><a href="https://github.com/hebelmx/node-red-contrib-ab" target="_blank" rel="noopener">Source on GitHub</a></div>
+        <h4 style="margin-top:16px;">ODBC node</h4>
+        <div class="val"><a href="https://www.npmjs.com/package/node-red-contrib-epsql" target="_blank" rel="noopener">npm package</a></div>
+        <div class="val"><a href="https://github.com/hebelmx/epsql" target="_blank" rel="noopener">Source on GitHub</a></div>
+      </div>
+      <div class="metric-row" style="flex-direction:column;">
+        <div class="metric"><div class="num">2016</div><div class="lbl">First published on npm</div></div>
+        <div class="metric"><div class="num">25</div><div class="lbl">Automated tests across both nodes</div></div>
+        <div class="metric"><div class="num">3</div><div class="lbl">Major Node-RED versions tested on every change</div></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap" style="width:100%;">
+    <span>© <span id="year"></span> Abel Briones Ramírez</span>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../js/main.js"></script>
+</body>
+</html>
