@@ -65,12 +65,13 @@
           <li>Added routing through the ControlLogix backplane without changing how existing flows behave.</li>
           <li>Rewrote the database node around query parameters, which prevent SQL injection, and a connection pool that recovers after a database restart.</li>
           <li>Found and fixed a security flaw that wrote database passwords to the log, and documented what users of older versions should do.</li>
+          <li>Found why Microsoft's SQL Server driver could freeze or crash Node-RED on Linux: it called the copy of OpenSSL built into Node.js instead of its own. The node now keeps the two apart, so the driver works on every tested combination of Node.js and Debian.</li>
         </ul>
       </div>
 
       <div class="detail-block">
         <h3>Engineering Approach</h3>
-        <p style="color:var(--text-dim); font-size:0.94rem;">Failures were reproduced before they were fixed. The PLC node is tested against a simulated controller that can stop answering or lose power, and the database node against real SQLite and PostgreSQL drivers. Every change runs on three major versions of Node-RED, and releases go from GitHub to npm with signed provenance and no stored credentials.</p>
+        <p style="color:var(--text-dim); font-size:0.94rem;">Failures were reproduced before they were fixed. The PLC node is tested against a simulated controller that can stop answering or lose power, and the database node against real SQLite, PostgreSQL and SQL Server 2022 drivers, including a database restart while queries are running. Every change runs on three major versions of Node-RED, and releases go from GitHub to npm with signed provenance and no stored credentials.</p>
       </div>
 
       <div class="detail-block">
@@ -78,14 +79,14 @@
         <ul>
           <li>Node.js, Node-RED 3 to 5</li>
           <li>EtherNet/IP, PCCC (SLC 500, MicroLogix, ControlLogix, CompactLogix)</li>
-          <li>ODBC, SQL</li>
+          <li>ODBC, SQL Server, PostgreSQL, SQLite</li>
           <li>GitHub Actions, npm OIDC Trusted Publishing</li>
         </ul>
       </div>
 
       <div class="detail-block">
         <h3>Status &amp; Credits</h3>
-        <p style="color:var(--text-dim); font-size:0.94rem;">Both nodes are in beta while they are validated on physical controllers and SQL Server. Reading Logix tags by name over CIP is planned next. The nodes build on open-source work by Smart-Tech (<a href="https://github.com/st-one-io/node-red-contrib-s7" target="_blank" rel="noopener">node-red-contrib-s7</a>), Redconnect (<a href="https://www.npmjs.com/package/node-red-contrib-mssql" target="_blank" rel="noopener">node-red-contrib-mssql</a>), plcpeople (<a href="https://github.com/plcpeople/nodepccc" target="_blank" rel="noopener">nodepccc</a>) and IBM (<a href="https://github.com/IBM/node-odbc" target="_blank" rel="noopener">node-odbc</a>).</p>
+        <p style="color:var(--text-dim); font-size:0.94rem;">The database node is tested with SQL Server 2022 on Linux, and Windows is next. The PLC node is in beta until it is validated on physical controllers. Reading Logix tags by name over CIP is planned next. The nodes build on open-source work by Smart-Tech (<a href="https://github.com/st-one-io/node-red-contrib-s7" target="_blank" rel="noopener">node-red-contrib-s7</a>), Redconnect (<a href="https://www.npmjs.com/package/node-red-contrib-mssql" target="_blank" rel="noopener">node-red-contrib-mssql</a>), plcpeople (<a href="https://github.com/plcpeople/nodepccc" target="_blank" rel="noopener">nodepccc</a>) and IBM (<a href="https://github.com/IBM/node-odbc" target="_blank" rel="noopener">node-odbc</a>).</p>
       </div>
     </div>
 
@@ -104,7 +105,7 @@
       </div>
       <div class="metric-row" style="flex-direction:column;">
         <div class="metric"><div class="num">10+</div><div class="lbl">Years on npm, still downloaded every month</div></div>
-        <div class="metric"><div class="num">25</div><div class="lbl">Automated tests across both nodes</div></div>
+        <div class="metric"><div class="num">26</div><div class="lbl">Automated tests across both nodes</div></div>
         <div class="metric"><div class="num">3</div><div class="lbl">Major Node-RED versions tested on every change</div></div>
       </div>
     </aside>
